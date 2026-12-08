@@ -1,0 +1,633 @@
+import os
+import webbrowser
+from pathlib import Path
+from IPython.display import display, HTML
+
+# ==========================================
+# 1. CREATE WEBSITE FOLDER
+# ==========================================
+
+folder = Path("Ankit_Academic_Profile")
+folder.mkdir(exist_ok=True)
+
+# ==========================================
+# 2. WEBSITE HTML AND CSS
+# ==========================================
+
+html_code = r'''
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ankit Kumar Rawat | Academic Profile</title>
+
+<style>
+
+:root {
+    --navy: #142b45;
+    --blue: #285d83;
+    --gold: #bd9255;
+    --light: #f4f7fa;
+    --text: #344255;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+header {
+    background: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 750;
+    color: var(--navy);
+}
+
+nav {
+    display: flex;
+    gap: 23px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    padding: 75px 10%;
+    background: linear-gradient(120deg,#e9f0f6,#ffffff);
+}
+
+.hero-inner {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: 48px;
+    margin: 12px 0;
+}
+
+.designation {
+    color: var(--blue);
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 16px;
+}
+
+    .photo {
+    width: 280px;
+    height: auto;
+    overflow: visible;
+    border-radius: 12px;
+    background: transparent;
+    flex-shrink: 0;
+    justify-self: center;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 430px;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px #142b4520;
+}
+
+
+.initials {
+    background: white;
+    border-radius: 50%;
+    width: 105px;
+    height: 105px;
+    display: grid;
+    place-items: center;
+    margin: auto auto 15px;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.profile-label {
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.primary {
+    background: var(--navy);
+    color: white;
+}
+
+.secondary {
+    border: 1px solid var(--navy);
+    color: var(--navy);
+    background: white;
+}
+
+section {
+    padding: 65px 10%;
+    scroll-margin-top: 85px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.section-title {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 25px;
+    border-bottom: 3px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 7px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e3e9ef;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 18px #142b4508;
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.achievement {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid #e3e9ef;
+}
+
+.achievement strong {
+    font-size: 30px;
+    color: var(--navy);
+    display: block;
+}
+
+.achievement span {
+    color: #68788a;
+    font-size: 14px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 40px 10%;
+}
+
+footer p {
+    margin-top: 8px;
+}
+
+@media(max-width:800px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .photo {
+        width: min(230px, 75vw);
+        height: auto;
+        margin: 10px auto 0;
+    }
+
+    .photo img {
+        width: 100%;
+        height: auto;
+        max-height: 380px;
+        object-fit: contain;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .card-grid,
+    .achievement-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 7%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">ANKIT KUMAR RAWAT</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#education">Education</a>
+<a href="#research">Research</a>
+<a href="#publications">Publications</a>
+<a href="#activities">Activities</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<!-- HOME SECTION -->
+
+<div class="hero" id="home">
+
+<div class="hero-inner">
+
+<div>
+
+<div class="eyebrow">Academic Profile</div>
+
+<h1>Ankit Kumar Rawat</h1>
+
+<div class="designation">Research Scholar</div>
+
+<p>
+Department of Mathematics,<br>
+Motilal Nehru National Institute of Technology Allahabad,
+Prayagraj, Uttar Pradesh, India.
+</p>
+
+<p>
+My research interests Soft Computing in Tourism Analytics.
+</p>
+
+<p><i>Open to Research Collaboration</i></p>
+
+<div class="buttons">
+
+<a class="btn primary"
+href="https://scholar.google.com/citations?user=43d8CYQAAAAJ&hl=en&oi=ao"
+target="_blank">
+Google Scholar ↗
+</a>
+
+<a class="btn secondary"
+href="https://www.researchgate.net/profile/Ankit-Rawat-18?ev=hdr_xprf"
+target="_blank">
+ResearchGate ↗
+</a>
+
+</div>
+
+</div>
+
+<div class="photo">
+    <img src="./profile.jpg" alt="Ankit Kumar Rawat">
+</div>
+
+</div>
+
+</div>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="container">
+
+<h2 class="section-title">Education</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>Ph.D. Research Scholar</h3>
+
+<p>Department of Mathematics</p>
+
+<p>MNNIT Allahabad, Prayagraj</p>
+
+</div>
+
+<div class="card">
+
+<h3>Master's Degree</h3>
+
+<p>Mathematics</p>
+
+<p>Gorakhpur, Uttar Pradesh</p>
+
+</div>
+
+<div class="card">
+
+<h3>Bachelor's Degree</h3>
+
+<p>Mathematics</p>
+
+<p>Gorakhpur, Uttar Pradesh</p>
+
+</div>
+
+</div>
+
+<div class="achievement-grid">
+
+<div class="achievement">
+
+<strong>Qualified</strong>
+
+<span>IIT-JAM</span>
+
+</div>
+
+<div class="achievement">
+
+<strong>Qualified</strong>
+
+<span>CSIR-JRF</span>
+
+</div>
+
+<div class="achievement">
+
+<strong>Qualified</strong>
+
+<span>GATE</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PUBLICATIONS -->
+
+<section id="publications">
+
+<div class="container">
+
+<h2 class="An Intelligent System Concerned with Ranking of Hotel">Research Publications</h2>
+
+<div class="card">
+
+<p>
+Explore my research contributions, publications
+and scholarly activities through my academic profiles.
+</p>
+
+<div class="buttons">
+
+<a class="btn primary"
+href="https://scholar.google.com/citations?user=43d8CYQAAAAJ&hl=en&oi=ao"
+target="_blank">
+Google Scholar ↗
+</a>
+
+<a class="btn secondary"
+href="https://www.researchgate.net/profile/Ankit-Kumar-Rawat-18?ev=hdr_xprf"
+target="_blank">
+ResearchGate ↗
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ACTIVITIES -->
+
+<section id="activities">
+
+<div class="container">
+
+<h2 class="section-title">Academic Activities</h2>
+
+<div class="card-grid">
+
+<div class="card">
+
+<h3>Conference Presentations</h3>
+
+<p>
+Date: February 16–18, 2025
+Organized by: School of Basic Sciences, Chhatrapati Shahu Ji Maharaj University (CSJMU), Kanpur, 
+in collaboration with the Forum for Advanced Training Education and Research (FATER) Academy of India.
+Participation: Oral Presentation
+Presentation Title: “A Spectrum of Intelligent System Concerned with the Ranking of Hotels of Gorakhpur 
+                    (U.P.), India”
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Workshop</h3>
+
+<p>
+Generative AI for Digital Transformation
+- Duration: December 30, 2024 – January 10, 2025 (Two Weeks)
+- Organized by: Motilal Nehru National Institute of Technology Allahabad, 
+                Prayagraj, India
+- Programme: Global Initiative of Academic Networks (GIAN).
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+<div class="container">
+
+<h2 class="section-title">Gallery</h2>
+
+<div class="card">
+
+<p>
+Academic conferences, research presentations,
+workshops and institutional photographs will
+be displayed here.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+<h2 class="section-title">Contact & Address</h2>
+
+<div class="card">
+
+<h3>Ankit Kumar Rawat</h3>
+
+<p>
+Department of Mathematics<br>
+Motilal Nehru National Institute of Technology Allahabad<br>
+Prayagraj, Uttar Pradesh, India
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<h3>Ankit Kumar Rawat</h3>
+
+<p>Research Scholar | Mathematics | Soft Computing</p>
+
+<p>MNNIT Allahabad, Prayagraj, India</p>
+
+<p>© 2026 Ankit Kumar Rawat. All Rights Reserved.</p>
+
+</div>
+
+</footer>
+
+</body>
+
+</html>
+'''
+
+# ==========================================
+# 3. SAVE WEBSITE FILE
+# ==========================================
+
+website_path = folder / "index.html"
+
+website_path.write_text(
+    html_code,
+    encoding="utf-8"
+)
+
+print("Website created successfully!")
+print("Website folder:", folder.resolve())
+print("HTML file:", website_path.resolve())
+
+# ==========================================
+# 4. OPEN WEBSITE IN BROWSER
+# ==========================================
+
+webbrowser.open(website_path.resolve().as_uri())
+
+print("\nYour academic profile website is now ready!")
